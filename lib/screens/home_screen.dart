@@ -81,6 +81,7 @@ class _HomeScreenState extends State<HomeScreen> {
           .from('topics')
           .select('*, comments(count)')
           .lt('report_count', 3)
+          .lt('comments.report_count', 3) // 🔥 เพิ่มบรรทัดนี้เข้าไปครับ!
           .order('created_at', ascending: false)
           .range(from, to);
 
